@@ -1,0 +1,280 @@
+/* About Page */
+.about-page {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* About Intro */
+.about-intro {
+    background: white;
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #a4d65e;
+}
+
+.about-intro h2 {
+    font-size: 2rem;
+    color: #2d5016;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+.about-intro p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #555;
+    margin: 1rem 0;
+}
+
+.about-intro p:last-child {
+    margin-bottom: 0;
+}
+
+/* Values Section */
+.about-values h2 {
+    font-size: 2rem;
+    color: #2d5016;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.value-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 12px 28px rgba(181, 101, 245, 0.2);
+    border-top: 4px solid #b565f5;
+}
+
+.value-card svg {
+    color: #a4d65e;
+    margin: 0 auto;
+}
+
+.value-card h3 {
+    font-size: 1.3rem;
+    color: #2d5016;
+    margin: 0;
+}
+
+.value-card p {
+    color: #666;
+    margin: 0;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Timeline */
+.about-team h2 {
+    font-size: 2rem;
+    color: #2d5016;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #a4d65e;
+    transform: translateX(-1px);
+}
+
+.timeline-item {
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.timeline-item:nth-child(even) {
+    direction: rtl;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    direction: ltr;
+}
+
+.timeline-marker {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    background: #a4d65e;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    width: fit-content;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.timeline-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.timeline-content h4 {
+    font-size: 1.2rem;
+    color: #2d5016;
+    margin: 0 0 0.5rem 0;
+}
+
+.timeline-content p {
+    color: #666;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Animations */
+@-webkit-keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.about-intro {
+    animation: slideInUp 0.5s ease;
+}
+
+.value-card {
+    animation: slideInUp 0.5s ease;
+    animation-fill-mode: both;
+}
+
+.value-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.value-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.value-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .about-intro {
+        padding: 2rem;
+    }
+
+    .about-intro h2 {
+        font-size: 1.5rem;
+    }
+
+    .about-values h2 {
+        font-size: 1.5rem;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-team h2 {
+        font-size: 1.5rem;
+    }
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .timeline-item:nth-child(even) {
+        direction: ltr;
+    }
+
+    .timeline-marker {
+        width: 100%;
+    }
+
+    .timeline-content {
+        margin-left: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-intro {
+        padding: 1.5rem;
+        border-left: 3px solid #a4d65e;
+    }
+
+    .about-intro h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+
+    .about-intro p {
+        font-size: 0.95rem;
+    }
+
+    .value-card {
+        padding: 1.5rem;
+    }
+
+    .timeline {
+        padding: 1rem 0;
+    }
+
+    .timeline-marker {
+        font-size: 1.1rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .timeline-content {
+        margin-left: 40px;
+        padding: 1.5rem;
+    }
+}
